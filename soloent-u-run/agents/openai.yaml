@@ -1,0 +1,4 @@
+interface:
+  display_name: "灵蟹测评 · 美国文学改编 · 执行"
+  short_description: "把西游网文改编为面向美国读者的文学小说，单次提交完整中文方案"
+  default_prompt: "用 $soloent-u-run 按默认题面直接交一份完整作品。"
