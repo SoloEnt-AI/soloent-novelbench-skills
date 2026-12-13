@@ -1,0 +1,4 @@
+interface:
+  display_name: "灵蟹测评 · 火影同人企划 · 报告"
+  short_description: "按原作依据、因果与人物选择评阅火影同人企划，核对五章及三卷结构"
+  default_prompt: "用 $soloent-f-report 评阅所附原稿，输出含分项证据、交付记录和结论的完整中文报告。"
