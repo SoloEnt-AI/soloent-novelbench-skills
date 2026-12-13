@@ -1,0 +1,4 @@
+interface:
+  display_name: "灵蟹测评 · 连续三章正文 · 执行"
+  short_description: "按章纲一次写完简体中文网文连续三章，支持九道固定题和自带章纲"
+  default_prompt: "用 $soloent-w-run 按默认题面直接交一份完整作品。"
