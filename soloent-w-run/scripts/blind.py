@@ -7,7 +7,7 @@ import secrets
 import zipfile
 from pathlib import Path
 
-from run import FINALS, check_batch, content, digest, read_record, require
+from run import FINALS, materials, check_batch, content, digest, read_record, require
 
 MODES = ("单次对话", "文件", "分段", "自定义")
 MASK = "〔已隐去〕"
@@ -96,19 +96,25 @@ def build(batch, family, aliases):
     for folder, row in rows:
         case, model = row["题号"], row["模型"]
         mode = row["方式"] if row["方式"] in MODES else "自定义"
-        variant = (case, row["题面版本"], row["方式"], row["题面SHA256"])
+        refs = materials(folder, row)
+        variant = (case, row["题面版本"], row["方式"], row["题面SHA256"], tuple(sorted(refs.items())))
         pid = prompts.setdefault(variant, new_id("P"))
         group = groups.setdefault((case, model), new_id("G"))
         sid = new_id("S")
         files[pid + ".txt"] = cleaned(folder, row, "题面", "input.md", mask, short_names)
+        for name, checksum in refs.items():
+            files[pid + "-" + name] = cleaned(folder / "snapshot", {"材料SHA256": checksum},
+                                                "材料", name, mask, short_names)
         # Unsuccessful attempts contribute to delivery statistics, never to quality scores.
         if row["状态"] == "完成":
             files[sid + ".txt"] = cleaned(folder, row, "原稿", "output.md", mask, short_names)
         papers.append(dict(稿号=sid, 题号=case, 题面=pid, 方式=mode, 状态=row["状态"]))
+        if refs:
+            papers[-1]["材料"] = sorted(refs)
         links.append(dict(稿号=sid, 组号=group, 轮次=row["轮次"], 尝试=row["尝试"]))
         private.append(dict(稿号=sid, 组号=group, 题面=pid, 模型=model,
                             记录=folder.name + "/record.json", 题面版本=row["题面版本"],
-                            题面SHA256=row["题面SHA256"], 原稿SHA256=row["原稿SHA256"]))
+                            题面SHA256=row["题面SHA256"], 材料清单=refs, 原稿SHA256=row["原稿SHA256"]))
     files["papers.json"] = encode(dict(包号=packet, 稿件=papers))
     files["groups.json"] = encode(links)
     data = io.BytesIO()
