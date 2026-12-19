@@ -35,15 +35,28 @@ def validate(archive, family):
     papers = manifest["稿件"]
     check(isinstance(papers, list) and papers)
     ids = set()
+    sources = {}
     for item in papers:
-        check(set(item) == {"稿号", "题号", "题面", "方式", "状态"})
+        fields = {"稿号", "题号", "题面", "方式", "状态"}
+        check(set(item) in (fields, fields | {"材料"}))
         sid = item["稿号"]
         check(matches(sid, "S") and sid not in ids)
         ids.add(sid)
         check(re.fullmatch(family + r"\d+", item["题号"]) and matches(item["题面"], "P"))
         check(item["方式"] in ("单次对话", "文件", "分段", "自定义"))
         check(item["状态"] in ("完成", "截断", "残缺", "拒答", "报错", "中止"))
-        expected.add(item["题面"] + ".txt")
+        pid = item["题面"]
+        expected.add(pid + ".txt")
+        refs = item.get("材料", [])
+        check(isinstance(refs, list) and refs == sources.setdefault(pid, refs))
+        check(len(refs) == len(set(refs)))
+        if "材料" in item:
+            check(refs)
+            if family in ("W", "U"):
+                check(("章纲.md" if family == "W" else "原作.md") in refs)
+        for name in refs:
+            check(re.fullmatch(r"(?:章纲|原作|已有内容[0-9]{2,})\.md", name))
+            expected.add(pid + "-" + name)
         if item["状态"] == "完成":
             expected.add(sid + ".txt")
     check(expected == names)
