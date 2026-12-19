@@ -1,4 +1,4 @@
 interface:
   display_name: "灵蟹测评 · 美国文学改编 · 报告"
-  short_description: "按六项维度比较美国文学改编方案，核查原作取舍、当地生活和历史依据"
-  default_prompt: "用 $soloent-u-report 评阅所附原稿，输出含分项证据、交付记录和结论的完整中文报告。"
+  short_description: "匿名盲评，按六项维度比较美国文学改编方案，核查原作取舍、当地生活和历史依据"
+  default_prompt: "用 $soloent-u-report 仅评阅所附匿名包，锁定逐稿评分后按匿名组汇总，全程保留盲号并输出完整中文报告。"
