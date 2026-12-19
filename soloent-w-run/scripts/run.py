@@ -130,7 +130,7 @@ def main():
     prep.add_argument("model")
     prep.add_argument("--round", type=int, default=1)
     prep.add_argument("--attempt", type=int, default=1)
-    prep.add_argument("--version", default="v0.2")
+    prep.add_argument("--version", default="v0.3")
     prep.add_argument("--mode", default="单次对话")
     prep.add_argument("--input", type=Path)
     sub.add_parser("status").add_argument("batch", type=Path)
