@@ -1,4 +1,4 @@
 interface:
   display_name: "灵蟹测评 · 连续三章正文 · 报告"
-  short_description: "从三章阅读体验、六项质量和九个章纲检查点评阅单稿或多模型样本"
-  default_prompt: "用 $soloent-w-report 评阅所附原稿，输出含分项证据、交付记录和结论的完整中文报告。"
+  short_description: "匿名盲评，从三章阅读体验、六项质量和九个章纲检查点评阅单稿或多模型样本"
+  default_prompt: "用 $soloent-w-report 仅评阅所附匿名包，锁定逐稿评分后按匿名组汇总，全程保留盲号并输出完整中文报告。"
