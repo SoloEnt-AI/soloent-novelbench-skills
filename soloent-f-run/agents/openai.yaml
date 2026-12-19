@@ -1,4 +1,4 @@
 interface:
   display_name: "灵蟹测评 · 火影同人企划 · 执行"
   short_description: "在 SoloEnt 选择模型，执行火影同人企划测试并生成匿名盲评包"
-  default_prompt: "用 $soloent-f-run 在 SoloEnt 中按我指定的模型运行 F03，核对实际选项后发题，完成后私存原稿和身份对照表，只交付匿名盲评包和报告调用语。"
+  default_prompt: "用 $soloent-f-run 在 SoloEnt 中按我指定的模型运行 F03，先把指定资料写入项目，核对选模后只发任务指令和相对路径，完成后私存原稿和身份对照表，只交付匿名盲评包和报告调用语。"
