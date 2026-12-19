@@ -1,4 +1,4 @@
 interface:
   display_name: "灵蟹测评 · 火影同人企划 · 执行"
-  short_description: "闭卷自主选择火影漫画改写切口，单次提交人物、五章和三卷企划"
-  default_prompt: "用 $soloent-f-run 按默认题面直接交一份完整作品。"
+  short_description: "在 SoloEnt 选择模型，执行火影同人企划测试并保存各轮原稿与运行清单"
+  default_prompt: "用 $soloent-f-run 在 SoloEnt 中按我指定的模型运行 F03，核对实际选项后发题，完成后保存原稿和运行清单。"
